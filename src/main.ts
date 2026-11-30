@@ -1,5 +1,7 @@
 // @ts-nocheck
 import './styles.css'
+import './landing.css'
+import './landing'
 const CI={Sueldo:'💼',Freelance:'💻',Negocio:'🏪',Ventas:'🏷️',Regalos:'🎁','Otros ingresos':'➕'};
 const INC=Object.keys(CI);
 const EXP=['Alimentación','Transporte','Estudios','Vivienda','Servicios','Salud','Entretenimiento','Compras','Suscripciones','Salidas','Mascotas','Deudas','Otros'];
@@ -147,4 +149,4 @@ document.addEventListener('change',async e=>{const t=e.target;
 document.addEventListener('input',e=>{if(e.target.id==='fq'){flt.q=e.target.value;const p=e.target.selectionStart;render();const i=$('#fq');i.focus();i.setSelectionRange(p,p)}});
 /* ---- init ---- */
 (async()=>{try{db=await idb();S=await dbGet();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(err){}if(!S){try{S=JSON.parse(localStorage.getItem('aurum'))}catch(e){}}if(!db)setTimeout(()=>toast('IndexedDB no disponible: usando respaldo local. Exporta copias.'),500);if(!S||!Array.isArray(S.movs))S=blank();bc&&(bc.onmessage=async()=>{try{S=await dbGet()||S;if(!D.open)render()}catch(e){}});
- render();if(!S.onboarded)welcome()})();
+ render();if(!S.onboarded){if(document.documentElement.classList.contains('in-landing'))window.addEventListener('aurum:enter',()=>{if(!S.onboarded)welcome()},{once:true});else welcome()}})();
