@@ -1,0 +1,84 @@
+/* Asistente Aurum — usa las variables de styles.css (--s, --s2, --b, --t, --m, --g, --r, --y).
+   Todo está bajo el prefijo .asst- para no afectar al resto de la app. */
+.asst-root{--asst-gold:#d9b86c}
+.in-landing .asst-root{display:none}
+
+/* ---- botón flotante ---- */
+.asst-fab{all:unset;box-sizing:border-box;position:fixed;right:20px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--g);
+  background:radial-gradient(circle at 30% 25%,#14281f,var(--s) 70%);border:1px solid var(--g);box-shadow:0 8px 24px #34e8a033,0 0 0 4px #34e8a010;transition:transform .2s,box-shadow .2s,border-color .2s}
+.asst-fab:hover{transform:translateY(-2px);box-shadow:0 10px 28px #34e8a055,0 0 0 5px #34e8a014}
+.asst-fab:focus-visible,.asst-ib:focus-visible,.asst-chip:focus-visible,.asst-sw:focus-visible,.asst-send:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.asst-fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.asst-fab svg .sp,.asst-av svg .sp{fill:var(--asst-gold);stroke:var(--asst-gold);stroke-width:.6}
+.asst-fab-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%) translateX(4px);background:var(--s);border:1px solid var(--b);color:var(--t);font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.asst-fab:hover .asst-fab-tip{opacity:1;transform:translateY(-50%)}
+.asst-root.open .asst-fab-tip{display:none}
+
+/* ---- ventana ---- */
+.asst-panel{position:fixed;right:20px;bottom:calc(136px + env(safe-area-inset-bottom,0px));z-index:8;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100vh - 170px));height:min(600px,calc(100dvh - 170px));
+  display:flex;flex-direction:column;background:linear-gradient(170deg,var(--s2),var(--s) 55%);border:1px solid var(--b);border-radius:18px;box-shadow:0 20px 60px #000a,0 0 0 1px #34e8a010;overflow:hidden;
+  opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);transform-origin:bottom right;transition:opacity .22s,transform .22s,visibility 0s .22s}
+.asst-root.open .asst-panel{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+
+.asst-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--b);background:#07110dcc}
+.asst-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--g);background:radial-gradient(circle at 30% 25%,#14281f,#0b1713);border:1px solid #34e8a066}
+.asst-av svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.asst-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.asst-ttl b{font:600 15px/1.2 'Space Grotesk',Inter,system-ui,sans-serif;color:var(--t);letter-spacing:.2px}
+.asst-ttl small{color:var(--m);font-size:11.5px;display:flex;align-items:center;gap:6px;margin-top:2px}
+.asst-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 3px #34e8a022}
+.asst-ib{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--m);transition:.2s}
+.asst-ib:hover{background:var(--s2);color:var(--t)}
+.asst-ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* ---- interruptor de datos ---- */
+.asst-data{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--b);background:#34e8a00a}
+.asst-data>div{flex:1;min-width:0}
+.asst-data b{display:block;font-size:13px;color:var(--t)}
+.asst-data small{display:block;color:var(--m);font-size:11.5px;line-height:1.3;margin-top:1px}
+.asst-sw{all:unset;box-sizing:border-box;flex:none;cursor:pointer;width:44px;height:26px;border-radius:20px;background:#07110d;border:1px solid var(--b);position:relative;transition:.2s}
+.asst-sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--m);transition:.2s}
+.asst-sw.on{background:#34e8a02e;border-color:var(--g)}
+.asst-sw.on i{left:21px;background:var(--g)}
+
+/* ---- mensajes ---- */
+.asst-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;overscroll-behavior:contain}
+.asst-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;animation:asstIn .25s both}
+.asst-m b{color:var(--t)}
+.asst-m.bot{align-self:flex-start;background:#10201a;border:1px solid var(--b);border-bottom-left-radius:4px;color:var(--t)}
+.asst-m.bot b{color:var(--g)}
+.asst-m.me{align-self:flex-end;background:var(--g);color:#032;border-bottom-right-radius:4px;font-weight:500}
+@keyframes asstIn{from{opacity:0;transform:translateY(6px)}}
+.asst-typing{display:flex;gap:5px;align-items:center;padding:13px 14px}
+.asst-typing i{width:7px;height:7px;border-radius:50%;background:var(--m);animation:asstDot 1s infinite ease-in-out}
+.asst-typing i:nth-child(2){animation-delay:.15s}.asst-typing i:nth-child(3){animation-delay:.3s}
+@keyframes asstDot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+/* ---- sugerencias ---- */
+.asst-chips{display:flex;flex-wrap:wrap;gap:7px;animation:asstIn .3s both}
+.asst-chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;line-height:1.25;padding:7px 12px;border-radius:18px;border:1px solid var(--b);color:var(--t);background:#07110d;transition:.2s}
+.asst-chip:hover{border-color:var(--g);color:var(--g);background:#34e8a010}
+.asst-chip.pri{border-color:var(--asst-gold);color:var(--asst-gold);font-weight:600}
+.asst-chip.pri:hover{background:#d9b86c1a;color:var(--asst-gold);border-color:var(--asst-gold)}
+
+/* ---- campo de texto ---- */
+.asst-in{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--b);background:#07110dcc}
+.asst-in input{flex:1;min-width:0;width:auto;border-radius:22px;padding:10px 15px;font-size:14px}
+.asst-in input:focus{outline:1px solid var(--g)}
+.asst-send{all:unset;box-sizing:border-box;flex:none;width:42px;height:42px;border-radius:50%;background:var(--g);color:#032;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.asst-send:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.asst-send svg{width:20px;height:20px;fill:currentColor}
+
+/* ---- móvil: hoja inferior ---- */
+@media(max-width:760px){
+  .asst-fab{bottom:calc(136px + env(safe-area-inset-bottom,0px));right:16px;width:48px;height:48px}
+  .asst-fab-tip{display:none}
+  .asst-panel{right:0;left:0;bottom:0;width:100%;height:min(86vh,680px);height:min(86dvh,680px);border-radius:20px 20px 0 0;border-bottom:0;transform:translateY(24px);transform-origin:bottom center;z-index:10}
+  .asst-in{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .asst-in input{font-size:16px} /* evita el zoom automático en iOS */
+  .asst-root.open .asst-fab{opacity:0;pointer-events:none}
+  .asst-m{max-width:92%}
+}
+@media(prefers-reduced-motion:reduce){
+  .asst-panel,.asst-fab,.asst-m,.asst-chips,.asst-typing i{animation:none!important;transition:none!important}
+}

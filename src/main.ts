@@ -2,6 +2,7 @@
 import './styles.css'
 import './landing.css'
 import './landing'
+import './assistant'
 const CI={Sueldo:'💼',Freelance:'💻',Negocio:'🏪',Ventas:'🏷️',Regalos:'🎁','Otros ingresos':'➕'};
 const INC=Object.keys(CI);
 const EXP=['Alimentación','Transporte','Estudios','Vivienda','Servicios','Salud','Entretenimiento','Compras','Suscripciones','Salidas','Mascotas','Deudas','Otros'];
@@ -9,6 +10,7 @@ const COL=['#34e8a0','#2bb6ff','#ffc857','#ff6b6b','#b28dff','#ff9f43','#5eead4'
 const CUR={PEN:'S/',USD:'$',EUR:'€'};
 let S=null,view='inicio',ym=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))(new Date()),flt={q:'',cat:'',type:'',from:'',to:'',sort:'date-d'};
 const $=s=>document.querySelector(s);
+window.__aurum={get state(){return S},get month(){return ym}}; // solo lectura para el Asistente Aurum (src/assistant.ts)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const sym=()=>CUR[S.cur]||'S/';
