@@ -1,0 +1,53 @@
+/* ===== AURUM · Notificaciones (campana, panel y pagos próximos) =====
+   Usa solo variables de tema (themes.css): se adapta a Oscuro, Blanco, Rosado y Rojo. */
+.row>.nw{flex:0 0 auto;min-width:0}
+.nw{position:relative;z-index:20}
+.bell{all:unset;box-sizing:border-box;position:relative;cursor:pointer;width:40px;height:40px;border-radius:10px;border:1px solid var(--b);display:grid;place-items:center;color:var(--t);transition:border-color .2s,background .2s}
+.bell:hover,.bell[aria-expanded="true"]{border-color:var(--ac);color:var(--ac)}
+.bell:focus-visible,.np button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.bell svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acb);color:var(--on);font-weight:700;font-size:11px;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.bell.ring svg{transform-origin:50% 0;animation:bellRing .9s ease 1}
+@keyframes bellRing{15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+
+.np{position:absolute;right:0;top:calc(100% + 10px);width:min(390px,calc(100vw - 28px));max-height:min(540px,calc(100dvh - 120px));display:flex;flex-direction:column;background:linear-gradient(170deg,var(--s2),var(--s));border:1px solid var(--b);border-radius:16px;box-shadow:var(--sh-lg);overflow:hidden;animation:npIn .18s ease both}
+@keyframes npIn{from{opacity:0;transform:translateY(-6px)}}
+.np-h{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-bottom:1px solid var(--b)}
+.np-h b{font-size:15px}.np-h small{display:block;color:var(--m);font-size:12px}
+.np-a{display:flex;gap:8px;flex-wrap:wrap}
+.np-a .gh{padding:5px 10px;font-size:12px}.np-a .gh:disabled{opacity:.45;cursor:default}
+.np-l{list-style:none;margin:0;padding:6px;overflow-y:auto;overscroll-behavior:contain}
+.ni{display:flex;align-items:stretch;border-radius:12px;position:relative}
+.ni+.ni{margin-top:2px}
+.ni-b{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;gap:11px;align-items:flex-start;padding:10px 6px 10px 10px;border-radius:12px;cursor:pointer;color:var(--t);transition:background .2s}
+.ni-b:hover{background:var(--soft)}
+.ni-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--nc);background:color-mix(in srgb,var(--nc) 14%,transparent);border:1px solid color-mix(in srgb,var(--nc) 30%,transparent)}
+.ni-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ni-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.ni-tx b{font-size:13.5px}.ni-tx>span{color:var(--t2)}.ni-tx small{color:var(--m);font-size:11.5px}
+.ni-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--nc);margin-top:6px}
+.ni.un{background:color-mix(in srgb,var(--nc) 7%,transparent);box-shadow:inset 3px 0 var(--nc)}
+.ni:not(.un) .ni-tx b{font-weight:600;color:var(--t2)}
+.ni:not(.un) .ni-ic{opacity:.7}
+.ni-x{all:unset;box-sizing:border-box;flex:none;width:30px;cursor:pointer;color:var(--m);font-size:18px;text-align:center;align-self:flex-start;margin-top:8px;border-radius:8px;line-height:30px;height:30px}
+.ni-x:hover{color:var(--t);background:var(--soft)}
+.ni-empty{padding:26px 16px;text-align:center;color:var(--m);font-size:13px}
+/* colores por tipo */
+.nt-bw{--nc:var(--y)}.nt-bo{--nc:var(--r)}.nt-pay{--nc:var(--bl)}.nt-sv{--nc:var(--g)}.nt-info{--nc:var(--ac)}
+
+/* pagos próximos */
+.bill{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--b);flex-wrap:wrap}
+.bill:last-child{border-bottom:0}
+.bill-i{flex:1;min-width:150px}
+.bill-a{display:flex;gap:6px;align-items:center}
+.bill-a .btn{padding:7px 12px;font-size:13px}
+.chip{font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap;border:1px solid currentColor}
+.chip.dn{color:var(--r)}.chip.wa{color:var(--y)}.chip.mu{color:var(--m)}
+
+@media(max-width:760px){
+  .np{position:fixed;left:12px;right:12px;width:auto;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 100px - env(safe-area-inset-top,0px))}
+}
+@media(prefers-reduced-motion:reduce){.np,.bell.ring svg{animation:none}}
+
+/* botones de acción en filas flex: que el texto nunca se corte */
+.row>#newBill,.top .row>.btn{min-width:max-content}

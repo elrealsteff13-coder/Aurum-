@@ -20,3 +20,16 @@ Botón flotante de ayuda (abajo a la derecha, dentro de la app) que abre un chat
 - Interruptor **“Usar mis datos financieros”** (apagado por defecto): apagado, el asistente solo explica la app y no lee tus datos; encendido, responde con tus gastos, ingresos, balance, presupuestos y metas, calculados en tu dispositivo.
 - `src/main.ts` solo recibe 2 líneas: importar el asistente y exponer el estado en modo lectura (`window.__aurum`).
 - Si cambian las categorías en `main.ts`, actualiza las listas `EXP`/`INC` al inicio de `assistant-engine.ts`.
+
+## Temas (Oscuro, Blanco, Rosado, Rojo)
+- `src/themes.css`: todas las variables de color de cada tema (`<html data-theme="...">`; sin atributo = Oscuro, el estilo original). El resto de los `.css` solo usa esas variables.
+- `src/themes.ts`: selector, guardado en `localStorage` (`aurum-theme`) y transición suave. Un script al inicio de `index.html` aplica el tema guardado antes de pintar (sin parpadeo).
+- Selector: Ajustes → Apariencia, círculos en la barra lateral (escritorio) y en la portada.
+- Para ajustar un tema, edita solo su bloque en `themes.css`.
+
+## Notificaciones y pagos próximos
+- `src/notifications.ts`: calcula las alertas con los datos reales y dibuja la campana, el panel y la tarjeta de pagos. `src/notifications.css`: estilos (usan las variables de tema).
+- Se guardan en `S.alerts` y `S.bills` (junto al resto de los datos y en el export JSON). Cada alerta tiene una clave única (`S.alerts.seen`), así no se repite al recargar.
+- Presupuestos del mes actual: aviso al llegar al 80% y otro al superar el límite (si salta directo al exceso, solo avisa el exceso).
+- Ahorro: más que el mes anterior (ambos meses con ingresos y gastos), meta a un 10% o menos y meta alcanzada.
+- Pagos próximos (Presupuestos → Pagos próximos): el usuario registra nombre, fecha y repetición (una vez, cada mes, cada año); se avisa 3 días antes (`REMIND_DAYS`), el día del vencimiento y si venció. “Pagado” adelanta la fecha o retira el pago.

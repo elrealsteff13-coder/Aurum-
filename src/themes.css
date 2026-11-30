@@ -1,0 +1,97 @@
+/* ===== AURUM · Temas =====
+   Todos los colores de la app salen de estas variables. El tema se fija con
+   <html data-theme="...">; sin atributo (o "dark") se ve el estilo original. */
+
+/* ---- Oscuro (predeterminado, estilo original) ---- */
+:root,:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#050b09;--s:#0b1713;--s2:#10201a;--b:#1c3a2f;--t:#e8f5ef;--m:#7f9d90;
+  --g:#34e8a0;--r:#ff6b6b;--y:#ffc857;--bl:#5ab8ff;
+  --ac:#34e8a0;--acb:#34e8a0;--on:#032;--on-r:#032;--gold:#d9b86c;
+  --glow:#0d3b2a55;--nav:#07110dcc;--nav2:#07110df5;--inp:#07110d;
+  --sh:0 8px 30px #0006;--sh-lg:0 20px 60px #000a;--bd:#000a;
+  /* portada */
+  --lp-ink:#040a08;--lp-mu:#8aa89b;--line:rgba(232,245,239,.1);--line2:rgba(232,245,239,.18);--soft:rgba(232,245,239,.06);
+  --t2:#b6cbc1;--t25:#a9c0b5;--t3:#9db5a9;
+  --lp-g1:rgba(15,107,74,.42);--lp-g2:rgba(15,107,74,.2);--scrim:rgba(4,10,8,.72);
+  --card-a:rgba(22,52,41,.8);--card-b:rgba(8,20,15,.72);--card-sh:0 30px 60px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+  --ben-bg:rgba(8,21,15,.92);--pan-a:#0c2a1f;--pan-b:#07110d;
+}
+
+/* ---- Blanco: limpio, neutro, acento esmeralda profundo ---- */
+:root[data-theme="white"]{
+  color-scheme:light;
+  --bg:#f5f7f9;--s:#ffffff;--s2:#fbfcfd;--b:#dde2e7;--t:#15202b;--m:#5a6672;
+  --g:#0b7a55;--r:#c62828;--y:#a85d00;--bl:#1b66b5;
+  --ac:#0b7a55;--acb:#0b7a55;--on:#fff;--on-r:#fff;--gold:#8a6410;
+  --glow:#0b7a5518;--nav:#ffffffd9;--nav2:#fffffff5;--inp:#f1f4f6;
+  --sh:0 1px 2px #1520240d,0 8px 24px #15202412;--sh-lg:0 16px 48px #1520242e;--bd:#0f172a66;
+  --lp-ink:#f5f7f9;--lp-mu:#5a6672;--line:rgba(21,32,43,.1);--line2:rgba(21,32,43,.2);--soft:rgba(21,32,43,.05);
+  --t2:#3b4854;--t25:#44515d;--t3:#56626e;
+  --lp-g1:rgba(11,122,85,.14);--lp-g2:rgba(11,122,85,.08);--scrim:rgba(255,255,255,.8);
+  --card-a:rgba(255,255,255,.94);--card-b:rgba(246,249,250,.9);--card-sh:0 24px 48px -24px rgba(21,32,43,.25),inset 0 1px 0 #fff;
+  --ben-bg:rgba(234,240,244,.9);--pan-a:#e4f3ec;--pan-b:#ffffff;
+}
+
+/* ---- Rosado: rosa empolvado, suave y elegante ---- */
+:root[data-theme="pink"]{
+  color-scheme:light;
+  --bg:#fcf1f4;--s:#ffffff;--s2:#fff8fa;--b:#f0d3dc;--t:#3a1c28;--m:#85586a;
+  --g:#1f7a5c;--r:#b42318;--y:#a45a06;--bl:#2c63a8;
+  --ac:#be3f6f;--acb:#be3f6f;--on:#fff;--on-r:#fff;--gold:#8f6516;
+  --glow:#e9a0ba40;--nav:#ffffffcc;--nav2:#fffffff5;--inp:#fdf3f6;
+  --sh:0 1px 2px #5a1f3a0d,0 8px 26px #8a3a5c1a;--sh-lg:0 18px 50px #5a1f3a38;--bd:#3a1c2866;
+  --lp-ink:#fcf1f4;--lp-mu:#85586a;--line:rgba(90,31,58,.12);--line2:rgba(90,31,58,.22);--soft:rgba(190,63,111,.07);
+  --t2:#5a3345;--t25:#64394c;--t3:#6e4a5a;
+  --lp-g1:rgba(214,100,140,.22);--lp-g2:rgba(214,100,140,.12);--scrim:rgba(255,248,250,.8);
+  --card-a:rgba(255,255,255,.94);--card-b:rgba(255,244,248,.9);--card-sh:0 24px 48px -24px rgba(140,50,90,.3),inset 0 1px 0 #fff;
+  --ben-bg:rgba(250,228,236,.75);--pan-a:#fbe3ec;--pan-b:#ffffff;
+}
+
+/* ---- Rojo: vino oscuro con acento carmesí contenido ---- */
+:root[data-theme="red"]{
+  color-scheme:dark;
+  --bg:#12090b;--s:#1c0e11;--s2:#281419;--b:#472229;--t:#f7ecec;--m:#b99ca0;
+  --g:#54d7a0;--r:#ff7b6b;--y:#ffc857;--bl:#6cb4ff;
+  --ac:#ef6b73;--acb:#b3202b;--on:#fff;--on-r:#2a0a0d;--gold:#d9b86c;
+  --glow:#5a1a2455;--nav:#160b0dcc;--nav2:#160b0df5;--inp:#0e0709;
+  --sh:0 8px 30px #0008;--sh-lg:0 20px 60px #000b;--bd:#000b;
+  --lp-ink:#0d0608;--lp-mu:#b99ca0;--line:rgba(247,236,236,.1);--line2:rgba(247,236,236,.18);--soft:rgba(247,236,236,.06);
+  --t2:#d4bcc0;--t25:#caaeb2;--t3:#bba0a4;
+  --lp-g1:rgba(150,30,48,.45);--lp-g2:rgba(150,30,48,.22);--scrim:rgba(13,6,8,.74);
+  --card-a:rgba(60,22,30,.82);--card-b:rgba(24,10,13,.74);--card-sh:0 30px 60px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.07);
+  --ben-bg:rgba(24,10,13,.92);--pan-a:#3a121a;--pan-b:#160b0d;
+}
+
+html{background:var(--bg)}
+
+/* Transición suave entre temas (View Transitions; sin soporte, cambia directo) */
+::view-transition-group(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root){animation-duration:.01s}}
+
+/* ---- Selector de tema ---- */
+.thm{display:inline-flex;align-items:center;gap:6px}
+.thm button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:999px;transition:box-shadow .2s,border-color .2s,transform .2s}
+.thm i{display:block;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 50%,var(--sw2) 50%);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.thm button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* compacto: solo los círculos */
+.thm-c button{padding:3px;border:2px solid transparent}
+.thm-c i{width:18px;height:18px}
+.thm-c button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.thm-c button:hover{transform:translateY(-1px)}
+.thm-c button[aria-checked="true"]{border-color:var(--ac)}
+/* completo: tarjetas con nombre (Ajustes) */
+.thm-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;width:100%}
+.thm-f button{flex-direction:column;align-items:stretch;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--b);background:var(--inp);color:var(--t);font-size:13px;font-weight:600;text-align:center}
+.thm-f i{width:100%;height:34px;border-radius:8px}
+.thm-f button:hover{border-color:var(--ac)}
+.thm-f button[aria-checked="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+
+/* sidebar de la app: encima del botón fijo "Portada" */
+.nav-thm{margin-top:auto;margin-bottom:64px;padding:0 10px}
+@media(max-width:760px){.nav-thm{display:none}}
+
+/* portada */
+.lp-actions{display:flex;align-items:center;gap:16px}
+.lp-foot .thm button{color:var(--lp-mu)}
+@media(max-width:560px){.lp-head .thm{display:none}}
