@@ -2,10 +2,12 @@
 import './themes.css'
 import './styles.css'
 import './notifications.css'
+import './calendar.css'
 import './landing.css'
 import './landing'
 import './assistant'
 import { themePickerHTML, isLight } from './themes'
+import { calendarHTML } from './calendar'
 import { genAlerts, bellHTML, billsHTML, unread, addNote, nextDue, parseD, fmtDate } from './notifications'
 const CI={Sueldo:'💼',Freelance:'💻',Negocio:'🏪',Ventas:'🏷️',Regalos:'🎁','Otros ingresos':'➕'};
 const INC=Object.keys(CI);
@@ -53,7 +55,7 @@ function insights(){const k=ym,cur=monthMovs(k),prv=monthMovs(prevYm(k)),T=[];
  if(bc[0]){const x=bc[0][1]*.2;T.push(['',`Si reduces ${esc(bc[0][0])} un 20%, ahorrarías ${fmt(x)} al mes y ${fmt(x*12)} al año.`])}
  return T}
 /* ---- views ---- */
-const NAV=[['inicio','🏠','Inicio'],['mov','🧾','Movimientos'],['pres','🎯','Presupuestos'],['metas','🏆','Metas'],['stats','📊','Estadísticas'],['conf','⚙️','Ajustes']];
+const NAV=[['inicio','🏠','Inicio'],['mov','🧾','Movimientos'],['cal','📅','Calendario'],['pres','🎯','Presupuestos'],['metas','🏆','Metas'],['stats','📊','Estadísticas'],['conf','⚙️','Ajustes']];
 function renderNav(){$('#nav').innerHTML='<div class="logo">◈ AURUM</div>'+NAV.map(([k,i,l])=>`<button class="${view===k?'on':''}" data-v="${k}"><span>${i}</span>${l}</button>`).join('')+`<div class="nav-thm">${themePickerHTML('c')}</div>`}
 function head(t,extra=''){return`<div class="top"><div><h1>${t}</h1><div class="sub">Hola, ${esc(S.name||'bienvenido')} · <span id="st">✓ Datos guardados</span></div></div><div class="row" style="flex:0;flex-wrap:nowrap">${extra}<div class="nw" id="nw">${bellHTML(S,nOpen,nFresh)}</div><input type="month" id="ym" value="${ym}" style="width:auto"></div></div>`}
 function bars(){const ks=[];let k=ym;for(let i=0;i<6;i++){ks.unshift(k);k=prevYm(k)}
@@ -99,7 +101,7 @@ function vStats(){const cur=monthMovs(ym),ex=sum(cur,'gasto'),inc=sum(cur,'ingre
  <div class="grid c2" style="margin-top:14px"><div class="card"><h2>Gastos por categoría</h2>${donut(bc)}</div><div class="card"><h2>Recomendaciones</h2>${insights().map(t=>`<div class="tip ${t[0]}">${t[1]}</div>`).join('')}${up.length?`<div class="tip w"><b>Subieron vs. mes anterior:</b><br>${up.join('<br>')}</div>`:''}${subs.length?`<div class="tip"><b>Posibles gastos recurrentes:</b> ${subs.map(([k])=>esc(k.split('|')[0])).join(', ')}</div>`:''}${S.movs.length<10?'<div class="tip w">Con más movimientos (al menos 2 meses) el análisis será más preciso.</div>':''}</div></div>`}
 function vConf(){return head('Ajustes')+`<div class="grid c2"><div class="card"><h2>Perfil</h2><label>Nombre</label><input id="cn" value="${esc(S.name)}"><label>Moneda</label><select id="cc">${Object.keys(CUR).map(c=>`<option ${S.cur===c?'selected':''}>${c}</option>`).join('')}</select><label>Saldo inicial</label><input id="ci" type="number" step="0.01" value="${S.initial}"><button class="btn" id="cs" style="margin-top:14px">Guardar ajustes</button></div>
  <div class="card"><h2>Tus datos</h2><div class="tip">🔒 Tus datos se guardan <b>solo en este navegador</b> (IndexedDB), en este dispositivo. No hay sincronización en la nube. Exporta copias de seguridad con regularidad.</div><div class="row" style="margin-top:10px"><button class="gh" id="ej">Exportar JSON</button><button class="gh" id="ec">Exportar CSV</button><button class="gh" id="ei">Importar JSON</button></div><input type="file" id="fi" accept=".json" hidden><hr style="border-color:var(--b);margin:16px 0"><button class="gh" id="wipe" style="color:var(--r)">Borrar todos los datos</button></div><div class="card" style="grid-column:1/-1"><h2>Apariencia</h2><p class="sub">Elige el tema de color. Se guarda en este dispositivo.</p>${themePickerHTML('f')}</div></div>`}
-function render(){if(syncAlerts())save();renderNav();const V={inicio:vInicio,mov:vMov,pres:vPres,metas:vMetas,stats:vStats,conf:vConf};$('#main').innerHTML=V[view]();nFresh=false;setSt(bad?'⚠ Sin guardar: exporta una copia':'✓ Datos guardados')}
+function render(){if(syncAlerts())save();renderNav();const V={inicio:vInicio,mov:vMov,cal:vCal,pres:vPres,metas:vMetas,stats:vStats,conf:vConf};$('#main').innerHTML=V[view]();nFresh=false;setSt(bad?'⚠ Sin guardar: exporta una copia':'✓ Datos guardados')}
 /* ---- dialogs ---- */
 const D=$('#dlg');
 function openD(h){D.innerHTML=h;D.showModal()}
@@ -193,6 +195,15 @@ document.addEventListener('click',async e=>{const t=e.target;if(!S)return;
  else if(d.bx)confirmD('¿Eliminar este pago próximo?',async()=>{S.bills=S.bills.filter(x=>x.id!==d.bx);await save();render();toast('Pago eliminado')});
  else if(d.bp)payBill(d.bp)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nOpen){nOpen=false;refreshBell();const b=$('#bell');b&&b.focus()}});
+/* ---- Calendario financiero (src/calendar.ts): usa S.movs y S.bills, sin almacenamiento propio ---- */
+let calSel='';
+const calCtx=()=>{const t=today();if(!calSel||calSel.slice(0,7)!==ym)calSel=t.slice(0,7)===ym?t:ym+'-01';return{S,ym,sel:calSel,fmt,icons:CI,today:t}};
+function vCal(){return head('Calendario financiero')+`<div id="calw">${calendarHTML(calCtx(),0)}</div>`}
+function refreshCal(dir){const e=$('#calw');if(!e)return render();e.innerHTML=calendarHTML(calCtx(),dir);const i=$('#ym');if(i)i.value=ym}
+document.addEventListener('click',e=>{if(!S||view!=='cal')return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cd){calSel=d.cd;refreshCal(0)}
+ else if(d.cm!==undefined){const n=+d.cm;if(n===0){const t=today();ym=t.slice(0,7);calSel=t}else{const[y,m]=ym.split('-').map(Number);ym=lym(new Date(y,m-1+n,1))}refreshCal(n)}
+ else if(d.cnew)movForm({type:'gasto',date:calSel,pay:'Efectivo',cat:'Alimentación'})});
 /* ---- init ---- */
 (async()=>{try{db=await idb();S=await dbGet();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(err){}if(!S){try{S=JSON.parse(localStorage.getItem('aurum'))}catch(e){}}if(!db)setTimeout(()=>toast('IndexedDB no disponible: usando respaldo local. Exporta copias.'),500);if(!S||!Array.isArray(S.movs))S=blank();bc&&(bc.onmessage=async()=>{try{S=await dbGet()||S;if(!D.open)render()}catch(e){}});
  render();if(!S.onboarded){if(document.documentElement.classList.contains('in-landing'))window.addEventListener('aurum:enter',()=>{if(!S.onboarded)welcome()},{once:true});else welcome()}})();
